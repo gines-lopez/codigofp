@@ -3,6 +3,7 @@
 // Same reading layout as the blog posts; the guide ends with its own form, so the layout adds none.
 import { type CollectionEntry, render } from 'astro:content';
 import Article from '../layouts/Article.astro';
+import { extractFaq } from '../lib/faq';
 import { byDate, getGuides, getPosts, readingTime } from '../lib/posts';
 
 export async function getStaticPaths() {
@@ -26,6 +27,7 @@ const related = byDate(await getPosts())
 	section="Programación didáctica"
 	related={related}
 	endOptin={false}
+	faq={extractFaq(guide.body)}
 	crumbs={[
 		{ label: 'Inicio', href: '/' },
 		{ label: 'Programación didáctica', href: '/blog/tema/programacion-didactica/' },

@@ -1,0 +1,73 @@
+---
+// The 12 sections of the programme index grouped in four blocks (mind map of the draft, as static HTML).
+const blocks = [
+	{ name: 'Marco', items: ['Introducción y justificación', 'Marco normativo', 'Contexto de centro y entorno'] },
+	{ name: 'Qué se aprende', items: ['Título y módulo', 'RA y CE', 'Secuenciación de UT'] },
+	{ name: 'Cómo se enseña y evalúa', items: ['Metodología', 'Evaluación y calificación', 'Atención a la diversidad'] },
+	{ name: 'Cómo se sostiene', items: ['Recursos y espacios', 'Conexión con la empresa', 'Evaluación de la programación'] },
+];
+---
+
+<figure class="mapa" aria-label="Mapa del índice: cuatro bloques de tres apartados cada uno">
+	<p class="label">Los 12 apartados en cuatro bloques</p>
+	<div class="blocks">
+		{
+			blocks.map((b) => (
+				<section class="block">
+					<h3>{b.name}</h3>
+					<ul>
+						{b.items.map((i) => (
+							<li>{i}</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</div>
+</figure>
+
+<style>
+	.mapa {
+		margin: 32px 0;
+	}
+	.label {
+		margin: 0 0 12px;
+		color: var(--brand-graphite);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	.label::before {
+		content: '// ';
+	}
+	.blocks {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+	}
+	.block {
+		padding: 16px 20px;
+		border: 1px solid var(--brand-line);
+		border-radius: 8px;
+	}
+	.mapa .block h3 {
+		margin: 0 0 8px;
+		color: var(--brand-accent);
+		font-size: 17px;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+	ul {
+		margin: 0;
+		padding-left: 20px;
+		font-size: 16px;
+		line-height: 1.5;
+	}
+	li + li {
+		margin-top: 4px;
+	}
+	@media (max-width: 600px) {
+		.blocks {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

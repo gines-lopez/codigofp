@@ -13,6 +13,7 @@ import GuideOptin from '../components/guide/GuideOptin.astro';
 import Header from '../components/Header.astro';
 import PrintBook from '../components/guide/PrintBook.astro';
 import { PROOF_2025, SITE_TITLE } from '../consts';
+import { type FaqItem, faqJsonLd } from '../lib/faq';
 
 interface Props {
 	kind: 'artículo' | 'guía';
@@ -31,6 +32,8 @@ interface Props {
 	// The guide already ends with its own form: no box at the end. Guides have no sidebar card.
 	endOptin?: boolean;
 	subscribeHref?: string;
+	// Questions of the «Preguntas frecuentes» section, for FAQPage structured data.
+	faq?: FaqItem[];
 }
 
 const {
@@ -49,6 +52,7 @@ const {
 	related = [],
 	endOptin = true,
 	subscribeHref = '#suscripcion',
+	faq,
 } = Astro.props;
 const guide = kind === 'guía';
 const tocLabel = guide ? 'En esta guía' : 'En este artículo';
@@ -77,13 +81,33 @@ const jsonLd = {
 	author: { '@type': 'Person', name: 'Ginés López', jobTitle: 'Docente de FP de Informática', url: new URL('/sobre-mi/', Astro.site).href },
 	publisher: { '@type': 'Organization', name: SITE_TITLE, url: Astro.site?.href },
 };
+const breadcrumbLd = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [...crumbs, { label: title, href: Astro.url.pathname }].map((c, i) => ({
+		'@type': 'ListItem',
+		position: i + 1,
+		name: c.label,
+		item: new URL(c.href, Astro.site).href,
+	})),
+};
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
-		<BaseHead title={`${title} · ${SITE_TITLE}`} description={description} image={heroImage} noindex={draft} />
+		<BaseHead
+			title={`${title} · ${SITE_TITLE}`}
+			description={description}
+			image={heroImage}
+			noindex={draft}
+			ogType="article"
+			published={pubDate}
+			modified={updatedDate ?? pubDate}
+		/>
 		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+		{faq && faq.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faq))} />}
 		{guide && <PrintBook title={title} />}
 	</head>
 	<body class:list={{ 'is-guide': guide }}>

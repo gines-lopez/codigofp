@@ -1,0 +1,132 @@
+---
+// Summary table: each section of the index paired with the tribunal question it answers.
+const rows = [
+	{ n: 1, apartado: 'Introducción y justificación', pregunta: '¿Por qué esta programación y para quién?' },
+	{ n: 2, apartado: 'Marco normativo', pregunta: '¿En qué normas te apoyas y están vigentes?' },
+	{ n: 3, apartado: 'Contexto del centro, el entorno y el alumnado', pregunta: '¿Para qué alumnado y qué tejido empresarial programas?' },
+	{ n: 4, apartado: 'Identificación del título y del módulo', pregunta: '¿Qué aporta este módulo al perfil profesional?' },
+	{ n: 5, apartado: 'Resultados de aprendizaje y criterios de evaluación', pregunta: '¿Qué tiene que saber hacer el alumnado al terminar?' },
+	{ n: 6, apartado: 'Contenidos, secuenciación y temporalización', pregunta: '¿Por qué este orden y este reparto de horas?' },
+	{ n: 7, apartado: 'Metodología', pregunta: '¿Por qué enseñas así y no de otra forma?' },
+	{ n: 8, apartado: 'Evaluación', pregunta: '¿Cómo sabes que se ha alcanzado cada RA y cómo se traduce en una nota?' },
+	{ n: 9, apartado: 'Atención a la diversidad', pregunta: '¿Qué haces con el alumno que no encaja en tu plan?' },
+	{ n: 10, apartado: 'Recursos, espacios y materiales', pregunta: '¿Lo que planteas es viable en tu centro?' },
+	{ n: 11, apartado: 'Conexión con la empresa', pregunta: '¿Cómo conectas el módulo con el sector?' },
+	{ n: 12, apartado: 'Evaluación de la programación', pregunta: '¿Cómo sabes si funciona y qué cambiarías?' },
+];
+---
+
+<figure class="resumen">
+	<p class="brand-label">resumen: apartado y pregunta</p>
+	<table>
+		<caption class="sr-only">Cada apartado del índice y la pregunta del tribunal a la que responde</caption>
+		<thead>
+			<tr>
+				<th scope="col">Apartado</th>
+				<th scope="col">Pregunta del tribunal</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				rows.map((r) => (
+					<tr>
+						<th scope="row">
+							<span class="n">{r.n}</span>
+							{r.apartado}
+						</th>
+						<td>{r.pregunta}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</figure>
+
+<style>
+	.resumen {
+		margin: 32px 0;
+	}
+	.brand-label {
+		margin: 0 0 16px;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		border: 1px solid var(--brand-line);
+		border-radius: 8px;
+		border-spacing: 0;
+		font-size: 17px;
+		line-height: 1.4;
+	}
+	thead th {
+		padding: 8px 16px;
+		border-bottom: 1px solid var(--brand-line);
+		color: var(--brand-graphite);
+		font-family: var(--font-mono);
+		font-size: 13px;
+		font-weight: 400;
+		text-align: left;
+	}
+	tbody th,
+	tbody td {
+		padding: 16px;
+		border-bottom: 1px solid var(--brand-line);
+		vertical-align: top;
+		text-align: left;
+	}
+	tbody tr:last-child th,
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+	tbody th {
+		width: 44%;
+		font-weight: 600;
+	}
+	tbody td {
+		color: var(--brand-graphite);
+	}
+	.n {
+		display: inline-block;
+		min-width: 24px;
+		color: var(--brand-accent);
+		font-family: var(--font-mono);
+		font-size: 14px;
+		font-weight: 500;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	@media (max-width: 600px) {
+		thead {
+			display: none;
+		}
+		table,
+		tbody,
+		tr,
+		tbody th,
+		tbody td {
+			display: block;
+		}
+		tbody tr {
+			padding: 16px;
+			border-bottom: 1px solid var(--brand-line);
+		}
+		tbody tr:last-child {
+			border-bottom: 0;
+		}
+		tbody th,
+		tbody td {
+			padding: 0;
+			border: 0;
+			width: auto;
+		}
+		tbody th {
+			margin-bottom: 8px;
+		}
+	}
+</style>

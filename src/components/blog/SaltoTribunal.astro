@@ -1,0 +1,87 @@
+---
+// Two chained tribunal questions and where the candidate looks for each answer in the index.
+// A preparation model, not a transcript.
+const steps = [
+	{ q: '¿Por qué este orden de UT?', where: 'Apartado 6 · secuenciación', a: 'Respondes con la decisión y su motivo.' },
+	{ q: '¿Y cómo evalúas ese RA?', where: 'Apartado 8 · evaluación', a: 'Respondes con el instrumento y el peso, siguiendo el mismo hilo.' },
+];
+---
+
+<figure class="salto" aria-label="El tribunal pregunta por el orden de las UT y el opositor recurre al apartado 6. Después pregunta por la evaluación del RA y recurre al apartado 8.">
+	<p class="label">Dos preguntas encadenadas</p>
+	<ol>
+		{
+			steps.map((s, i) => (
+				<li class="step">
+					<span class="n">{i + 1}</span>
+					<div>
+						<p class="q">{s.q}</p>
+						<p class="where">{s.where}</p>
+						<p class="a">{s.a}</p>
+					</div>
+				</li>
+			))
+		}
+	</ol>
+	<figcaption>La segunda pregunta sale de tu primera respuesta. Con los dos apartados conectados, pasas de uno a otro sin parar a pensar.</figcaption>
+</figure>
+
+<style>
+	.salto {
+		margin: 32px 0;
+	}
+	.label {
+		margin: 0 0 12px;
+		color: var(--brand-graphite);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	.label::before {
+		content: '// ';
+	}
+	ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.step {
+		display: grid;
+		grid-template-columns: 24px minmax(0, 1fr);
+		gap: 16px;
+		padding: 16px 0;
+		border-bottom: 1px solid var(--brand-line);
+	}
+	.step:first-child {
+		padding-top: 0;
+	}
+	.n {
+		color: var(--brand-accent);
+		font-family: var(--font-mono);
+		font-size: 14px;
+		line-height: 1.6;
+	}
+	.q {
+		margin: 0 0 4px;
+		font-size: 17px;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+	.where {
+		margin: 0 0 4px;
+		color: var(--brand-accent);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	.a {
+		margin: 0;
+		color: var(--brand-graphite);
+		font-size: 15px;
+		line-height: 1.5;
+	}
+	figcaption {
+		margin-top: 12px;
+		color: var(--brand-graphite);
+		font-size: 15px;
+		line-height: 1.5;
+	}
+</style>

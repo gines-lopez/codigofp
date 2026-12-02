@@ -12,11 +12,15 @@ interface Props {
 	description: string;
 	image?: ImageMetadata;
 	noindex?: boolean;
+	// Posts and guides: og:type article with its dates.
+	ogType?: 'website' | 'article';
+	published?: Date;
+	modified?: Date;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage, noindex = false } = Astro.props;
+const { title, description, image = FallbackImage, noindex = false, ogType = 'website', published, modified } = Astro.props;
 ---
 
 <!-- Global Metadata -->
@@ -47,7 +51,9 @@ const { title, description, image = FallbackImage, noindex = false } = Astro.pro
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
+{ogType === 'article' && published && <meta property="article:published_time" content={published.toISOString()} />}
+{ogType === 'article' && modified && <meta property="article:modified_time" content={modified.toISOString()} />}
 <meta property="og:site_name" content={SITE_TITLE} />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />

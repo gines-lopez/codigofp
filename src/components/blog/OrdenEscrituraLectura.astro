@@ -1,0 +1,91 @@
+---
+// Writing order vs. reading order of the programme: the introduction is written last and placed first.
+const writing = [
+	'Normativa y contexto',
+	'RA, CE y UT',
+	'Evaluación',
+	'Metodología, diversidad, recursos',
+	'Introducción y justificación',
+];
+const reading = ['Introducción y justificación', 'Normativa y contexto', 'RA, CE y UT', 'Metodología', 'Evaluación'];
+---
+
+<figure class="orden" aria-label="Dos columnas: orden en que se escribe la programación y orden en que se lee. La introducción se escribe en último lugar y se coloca la primera.">
+	<p class="label">Orden de trabajo y orden del documento</p>
+	<div class="cols">
+		<section>
+			<h3>Orden en que se escribe</h3>
+			<ol>
+				{writing.map((w, i) => <li class:list={{ last: i === writing.length - 1 }}>{w}</li>)}
+			</ol>
+		</section>
+		<section>
+			<h3>Orden en que se lee</h3>
+			<ol>
+				{reading.map((r, i) => <li class:list={{ first: i === 0 }}>{r}</li>)}
+			</ol>
+		</section>
+	</div>
+	<figcaption>La introducción es la última que escribes y la primera que lee el tribunal.</figcaption>
+</figure>
+
+<style>
+	.orden {
+		margin: 32px 0;
+	}
+	.label {
+		margin: 0 0 12px;
+		color: var(--brand-graphite);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	.label::before {
+		content: '// ';
+	}
+	.cols {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+	}
+	section {
+		padding: 16px 20px;
+		border: 1px solid var(--brand-line);
+		border-radius: 8px;
+	}
+	.orden section h3 {
+		margin: 0 0 12px;
+		font-size: 17px;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+	ol {
+		margin: 0;
+		padding-left: 24px;
+		font-size: 16px;
+		line-height: 1.5;
+	}
+	li + li {
+		margin-top: 8px;
+	}
+	li::marker {
+		color: var(--brand-graphite);
+		font-family: var(--font-mono);
+		font-size: 14px;
+	}
+	.last,
+	.first {
+		color: var(--brand-accent);
+		font-weight: 600;
+	}
+	figcaption {
+		margin-top: 12px;
+		color: var(--brand-graphite);
+		font-size: 15px;
+		line-height: 1.5;
+	}
+	@media (max-width: 600px) {
+		.cols {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

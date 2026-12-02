@@ -3,6 +3,7 @@
 // (same topic first).
 import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
+import { extractFaq } from '../lib/faq';
 import { byDate, categoryOf, getPosts, readingTime } from '../lib/posts';
 import Article from './Article.astro';
 
@@ -27,6 +28,7 @@ const related = [
 	minutes={readingTime(post.body)}
 	section={category.name}
 	related={related}
+	faq={extractFaq(post.body)}
 	crumbs={[
 		{ label: 'Blog', href: '/blog/' },
 		{ label: category.name, href: `/blog/tema/${category.slug}/` },
