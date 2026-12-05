@@ -50,7 +50,7 @@ const steps = [
 		<!-- End Meta Pixel Code -->
 	</head>
 	<body>
-		<Header />
+		<Header linkLogo={false} />
 		<main class="gracias">
 			<section class="intro">
 				<p class="brand-label">newsletter de CódigoFP</p>
@@ -69,9 +69,9 @@ const steps = [
 					>
 					<a
 						class="brand-button brand-button--secondary"
-						href="https://outlook.office.com/mail/"
+						href="https://outlook.live.com/mail/"
 						target="_blank"
-						rel="noopener">Abrir Outlook<span class="sr-only"> (se abre en otra pestaña)</span></a
+						rel="noopener">Abrir Outlook / Hotmail<span class="sr-only"> (se abre en otra pestaña)</span></a
 					>
 				</div>
 			</section>
@@ -98,6 +98,10 @@ const steps = [
 					Principal: así los martes no se pierden.
 				</p>
 				<p>
+					Si usas Hotmail u Outlook, mira en Correo no deseado y márcalo como «No es correo no
+					deseado».
+				</p>
+				<p>
 					Si sigue sin aparecer, probablemente hay una errata en el email. Puedes <a href="/" data-back-to-form
 						>volver a suscribirte con la dirección correcta</a
 					>.
@@ -113,7 +117,7 @@ const steps = [
 				</p>
 			</section>
 		</main>
-		<Footer />
+		<Footer landing />
 		<script>
 			// Send a mistyped address back to the form the visitor came from (a landing or the home),
 			// not always to the home. Falls back to / when the referrer is missing or external.
