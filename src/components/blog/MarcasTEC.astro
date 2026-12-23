@@ -1,0 +1,67 @@
+---
+// The three marks of the matrix, each with its meaning and the question it answers.
+import Marca from './Marca.astro';
+const marks = [
+	{ m: 'T', means: 'Se trabaja, pero no se evalúa', asks: '¿Dónde aparece por primera vez?' },
+	{ m: 'E', means: 'Se trabaja y se evalúa una parte', asks: '¿Con qué evidencias cuentas?' },
+	{ m: 'C', means: 'Se evalúa por última vez y se cierra', asks: '¿Cuándo puedes darlo por adquirido?' },
+];
+---
+
+<ul class="marcas">
+	{
+		marks.map((x) => (
+			<li>
+				<Marca m={x.m} />
+				<p class="means">{x.means}</p>
+				<p class="asks">{x.asks}</p>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.marcas {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+		margin: 24px 0 32px;
+		padding: 0 !important; /* over .prose > ul */
+		list-style: none;
+	}
+	li {
+		margin: 0 !important;
+		padding: 16px;
+		border: 1px solid var(--brand-line-strong);
+		border-radius: 8px;
+	}
+	p {
+		margin: 0;
+		line-height: 1.45;
+	}
+	.means {
+		margin: 16px 0 8px;
+		font-weight: 600;
+	}
+	.asks {
+		color: var(--brand-graphite);
+		font-size: 15px;
+	}
+	@media (max-width: 600px) {
+		.marcas {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 8px;
+		}
+		li {
+			display: grid;
+			grid-template-columns: 32px minmax(0, 1fr);
+			column-gap: 16px;
+		}
+		.means {
+			margin: 0 0 4px;
+		}
+		.asks {
+			grid-column: 2;
+		}
+	}
+</style>

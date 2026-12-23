@@ -1,0 +1,212 @@
+---
+// RA–UT matrix. `marks` has one character per column: T, E, C or a dot for an empty cell. A line
+// joins the first and the last mark of each row, so you see how long the RA stays open.
+// `blank` draws the empty template. On a phone the RA name goes above its row of cells (no scroll).
+import Marca from './Marca.astro';
+interface Props {
+	caption: string;
+	columns: string[];
+	units?: string[];
+	rows: { ra: string; text?: string; marks?: string; focus?: boolean }[];
+	blank?: boolean;
+	note?: string;
+}
+const { caption, columns, units, rows, blank, note } = Astro.props;
+const cells = rows.map(({ marks = '' }) => {
+	const all = columns.map((_, i) => (marks[i] && marks[i] !== '.' ? marks[i] : ''));
+	const used = all.flatMap((m, i) => (m ? [i] : []));
+	const [a, b] = [used[0], used[used.length - 1]];
+	return all.map((m, i) => ({ m, from: i > a && i <= b, to: i >= a && i < b }));
+});
+---
+
+<figure class:list={['matriz', { blank }]} style={`--cols:${columns.length}`}>
+	<table>
+		<caption>{caption}</caption>
+		<thead>
+			<tr>
+				<th scope="col" class="corner">RA</th>
+				{columns.map((c) => <th scope="col">{c}</th>)}
+			</tr>
+		</thead>
+		<tbody>
+			{
+				rows.map((r, n) => (
+					<tr class:list={{ focus: r.focus }}>
+						<th scope="row">
+							<span class="ra">{r.ra}</span> {r.text}
+						</th>
+						{cells[n].map((c) => (
+							<td class:list={{ from: c.from, to: c.to }}>{c.m && <Marca m={c.m} />}</td>
+						))}
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+	{
+		units && (
+			<ol class="units" aria-label="Unidades del ejemplo">
+				{units.map((u, i) => (
+					<li>
+						<span>{columns[i]}</span> {u}
+					</li>
+				))}
+			</ol>
+		)
+	}
+	{note && <figcaption>{note}</figcaption>}
+</figure>
+
+<style>
+	.matriz {
+		margin: 32px 0;
+	}
+	table {
+		width: 100%;
+		margin: 0 !important;
+		border-collapse: collapse;
+		table-layout: fixed;
+	}
+	caption {
+		margin-bottom: 8px;
+		font-size: 17px;
+		font-weight: 600;
+		text-align: left;
+	}
+	.matriz th,
+	.matriz td {
+		box-sizing: border-box;
+		height: 48px;
+		padding: 4px 0;
+		border-bottom: 1px solid var(--brand-line);
+		text-align: center;
+		vertical-align: middle;
+	}
+	.matriz thead th {
+		height: auto;
+		padding: 8px 0;
+		border-color: var(--brand-line-strong);
+		color: var(--brand-graphite);
+		font-family: var(--font-mono);
+		font-size: 13px;
+		font-weight: 400;
+	}
+	.matriz th.corner {
+		width: 38%;
+		text-align: left;
+	}
+	.matriz tbody th {
+		padding: 4px 12px 4px 0;
+		font-size: 15px;
+		font-weight: 400;
+		line-height: 1.35;
+		text-align: left;
+	}
+	.ra {
+		margin-right: 4px;
+		font-weight: 600;
+	}
+	.matriz td {
+		position: relative;
+	}
+	/* The stretch in which the RA is open. */
+	.matriz td.from::before,
+	.matriz td.to::after {
+		content: '';
+		position: absolute;
+		top: calc(50% - 1px);
+		height: 2px;
+		background: var(--brand-accent);
+	}
+	.matriz td.from::before {
+		left: 0;
+		right: 50%;
+	}
+	.matriz td.to::after {
+		left: 50%;
+		right: 0;
+	}
+	.matriz td :global(.marca) {
+		z-index: 1;
+		vertical-align: middle;
+	}
+	.matriz .focus th,
+	.matriz .focus td {
+		background: var(--brand-line);
+	}
+	.matriz .focus th {
+		padding-left: 8px;
+	}
+	.matriz.blank th.corner {
+		width: 30%;
+	}
+	.matriz.blank td {
+		border-left: 1px solid var(--brand-line);
+	}
+	.units {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 8px 16px;
+		margin: 16px 0 0;
+		padding: 0;
+		list-style: none;
+		color: var(--brand-graphite);
+		font-size: 14px;
+		line-height: 1.4;
+	}
+	.units span {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	figcaption {
+		margin-top: 16px;
+		color: var(--brand-graphite);
+		font-size: 15px;
+		line-height: 1.5;
+	}
+	@media (max-width: 600px) {
+		table,
+		caption,
+		.matriz thead,
+		.matriz tbody {
+			display: block;
+		}
+		.matriz tr {
+			display: grid;
+			grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+			border-bottom: 1px solid var(--brand-line);
+		}
+		.matriz th,
+		.matriz td {
+			height: 40px;
+			border: 0;
+		}
+		.matriz td {
+			display: grid;
+			place-items: center;
+		}
+		.matriz thead tr {
+			border-color: var(--brand-line-strong);
+		}
+		.matriz thead th {
+			font-size: 12px;
+			letter-spacing: -0.04em;
+		}
+		.matriz thead th.corner {
+			display: none;
+		}
+		.matriz tbody th {
+			grid-column: 1 / -1;
+			height: auto;
+			padding: 12px 0 4px;
+		}
+		.matriz .focus th {
+			padding-left: 8px;
+		}
+		.units {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

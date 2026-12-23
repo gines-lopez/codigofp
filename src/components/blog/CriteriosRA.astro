@@ -1,0 +1,121 @@
+---
+// Second table: the CE of one RA against the units that evaluate it. `gap` marks the CE nobody evaluates.
+interface Props {
+	caption: string;
+	columns: string[];
+	rows: { ce: string; text: string; in: number[]; read: string; gap?: boolean }[];
+}
+const { caption, columns, rows } = Astro.props;
+---
+
+<table class="criterios">
+	<caption>{caption}</caption>
+	<thead>
+		<tr>
+			<th scope="col">CE</th>
+			{columns.map((c) => <th scope="col" class="ut">{c}</th>)}
+			<th scope="col" class="read">Lectura</th>
+		</tr>
+	</thead>
+	<tbody>
+		{
+			rows.map((r) => (
+				<tr class:list={{ gap: r.gap }}>
+					<th scope="row">
+						<div class="ce">
+							<span class="letter">{r.ce})</span> <span>{r.text}</span>
+						</div>
+					</th>
+					{columns.map((_, i) => (
+						<td class="ut">
+							{r.in.includes(i) && (
+								<svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Se evalúa">
+									<path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+								</svg>
+							)}
+						</td>
+					))}
+					<td class="read">{r.read}</td>
+				</tr>
+			))
+		}
+	</tbody>
+</table>
+
+<style>
+	.criterios {
+		width: 100%;
+		margin: 24px 0 32px;
+		border-collapse: collapse;
+		font-size: 15px;
+		line-height: 1.4;
+	}
+	caption {
+		margin-bottom: 8px;
+		font-size: 17px;
+		font-weight: 600;
+		text-align: left;
+	}
+	.criterios th,
+	.criterios td {
+		padding: 10px 12px 10px 0;
+		border-bottom: 1px solid var(--brand-line);
+		font-weight: 400;
+		text-align: left;
+	}
+	.criterios thead th {
+		border-color: var(--brand-line-strong);
+		color: var(--brand-graphite);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	.ce {
+		display: flex;
+		gap: 8px;
+	}
+	.letter {
+		width: 20px;
+		flex: none;
+		font-weight: 600;
+	}
+	.criterios th.ut,
+	.criterios td.ut {
+		width: 56px;
+		padding-right: 0;
+		text-align: center;
+	}
+	.criterios td.ut {
+		color: var(--brand-accent);
+	}
+	.criterios td.ut svg {
+		vertical-align: middle;
+	}
+	.criterios .read {
+		width: 26%;
+		padding-right: 8px;
+		padding-left: 16px;
+	}
+	.criterios td.read {
+		color: var(--brand-graphite);
+	}
+	.criterios .gap th,
+	.criterios .gap td,
+	.criterios .gap td.read {
+		border-color: var(--brand-accent);
+		background: var(--brand-accent);
+		color: var(--brand-light);
+		font-weight: 600;
+	}
+	.criterios .gap th {
+		padding-left: 8px;
+	}
+	@media (max-width: 600px) {
+		.criterios th.ut,
+		.criterios td.ut {
+			width: 40px;
+		}
+		.criterios .read {
+			padding-left: 12px;
+		}
+	}
+</style>

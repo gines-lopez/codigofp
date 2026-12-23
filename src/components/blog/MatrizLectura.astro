@@ -1,0 +1,119 @@
+---
+// The two readings of the finished matrix: what each warning means and what to do about it.
+const reads = [
+	{
+		title: 'Por filas',
+		sub: 'La vida de cada RA',
+		main: true,
+		items: [
+			['RA sin C', 'Decide dónde se cierra'],
+			['RA con varias C', 'Deja un solo cierre'],
+		],
+	},
+	{
+		title: 'Por columnas',
+		sub: 'La carga de cada unidad',
+		items: [
+			['UT sin E ni C', 'Fusiónala o dale evaluación'],
+			['UT con demasiados RA', 'Divide la unidad'],
+		],
+	},
+];
+---
+
+<figure
+	class="lectura"
+	aria-label="Diagrama que separa la lectura por filas y por columnas, con cuatro avisos y el ajuste que corresponde a cada uno."
+>
+	{
+		reads.map((r) => (
+			<div class:list={['read', { main: r.main }]}>
+				<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
+					{[0, 1, 2].map((y) =>
+						[0, 1, 2].map((x) => (
+							<rect x={2 + x * 15.5} y={2 + y * 15.5} width="13" height="13" rx="2" class:list={{ on: r.main ? y === 1 : x === 1 }} />
+						)),
+					)}
+				</svg>
+				<p class="title">{r.title}</p>
+				<p class="sub">{r.sub}</p>
+				<dl>
+					{r.items.map(([a, b]) => (
+						<div>
+							<dt>{a}</dt>
+							<dd>{b}</dd>
+						</div>
+					))}
+				</dl>
+			</div>
+		))
+	}
+</figure>
+
+<style>
+	.lectura {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+		margin: 32px 0;
+	}
+	.read {
+		padding: 24px;
+		border: 1px solid var(--brand-line-strong);
+		border-radius: 8px;
+	}
+	rect {
+		fill: none;
+		stroke: var(--brand-line-strong);
+	}
+	rect.on {
+		fill: var(--brand-accent);
+		stroke: var(--brand-accent);
+	}
+	p {
+		margin: 0;
+	}
+	.title {
+		margin-top: 16px;
+		font-size: 20px;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.35;
+	}
+	.sub {
+		color: var(--brand-graphite);
+		font-size: 15px;
+	}
+	dl {
+		margin: 16px 0 0;
+	}
+	dl div {
+		padding: 12px 0;
+		border-top: 1px solid var(--brand-line);
+	}
+	dl div:last-child {
+		padding-bottom: 0;
+	}
+	dt {
+		font-family: var(--font-mono);
+		font-size: 14px;
+		line-height: 1.5;
+	}
+	dd {
+		margin: 0;
+		font-weight: 600;
+		line-height: 1.45;
+	}
+	dd::before {
+		content: '→ ' / '';
+		color: var(--brand-accent);
+	}
+	@media (max-width: 600px) {
+		.lectura {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.read {
+			padding: 16px;
+		}
+	}
+</style>

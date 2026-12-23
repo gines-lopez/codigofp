@@ -1,0 +1,272 @@
+---
+title: 'Relación RA y unidades de trabajo: cómo montar la matriz'
+description: 'Cómo montar la matriz que relaciona RA y unidades de trabajo en FP: qué dice la norma, pasos, ejemplo resuelto y plantilla para revisar tu programación hoy.'
+pubDate: 2026-12-23
+category: 'programacion-didactica'
+---
+
+import Checklist from '../../components/blog/Checklist.astro';
+import CriteriosRA from '../../components/blog/CriteriosRA.astro';
+import Descargas from '../../components/blog/Descargas.astro';
+import MarcasTEC from '../../components/blog/MarcasTEC.astro';
+import MatrizLectura from '../../components/blog/MatrizLectura.astro';
+import MatrizPasos from '../../components/blog/MatrizPasos.astro';
+import MatrizRA from '../../components/blog/MatrizRA.astro';
+import RespuestaRA4 from '../../components/blog/RespuestaRA4.astro';
+import Tabla from '../../components/blog/Tabla.astro';
+import Aplico from '../../components/guide/Aplico.astro';
+import ErrorsTable from '../../components/guide/ErrorsTable.astro';
+import GuideOptin from '../../components/guide/GuideOptin.astro';
+import Norma from '../../components/guide/Norma.astro';
+
+Tienes el real decreto del título abierto y una lista de unidades a medio decidir. Crees que encajan, pero si te preguntan dónde se evalúa el RA5 tienes que ponerte a buscarlo. La relación RA y unidades de trabajo se ve en una tabla: los resultados de aprendizaje (RA) en las filas, las unidades de trabajo (UT) en las columnas y una marca en cada cruce que diga si ahí se trabaja, se evalúa o se cierra.
+
+Esa tabla es una pieza de la [guía para hacer una programación didáctica de FP defendible](/como-hacer-programacion-didactica-fp/). Aquí explico cómo se monta y cómo se lee, con un módulo resuelto. Doy clase de Informática en FP, en 2025 saqué un 9,6 en programación didáctica y su defensa, y esta matriz estaba dentro del documento.
+
+## Respuesta rápida
+
+Para montar la matriz RA–unidades de trabajo:
+
+1. Copia los RA del currículo de tu módulo, uno por fila.
+2. Pon las UT en columnas, en el orden en que las vas a impartir.
+3. Marca cada cruce: T si el RA se trabaja, E si además se evalúa, C si se evalúa por última vez y queda cerrado.
+4. Comprueba que cada RA tiene una sola C y que cada UT evalúa al menos un RA.
+5. Baja a los criterios de evaluación (CE) y busca los que se han quedado sin unidad.
+
+## Qué dice la norma y qué decides tú
+
+<Norma>
+
+Con carácter general, el *Real Decreto 659/2023, de 18 de julio*, que desarrolla la ordenación del sistema de Formación Profesional, trata esta relación en tres puntos:
+
+- El artículo 7.2 obliga a las administraciones educativas a respetar todos los elementos del currículo básico cuando fijan el de cada ciclo.
+- El artículo 18 vincula la evaluación con la adquisición de los RA, según los CE de cada módulo.
+- El artículo 107.3, para grado medio y superior, pone como referencia de quien evalúa los RA y los CE.
+
+</Norma>
+
+Traducido: no puedes dejarte ningún RA fuera y tienes que saber señalar dónde se evalúa cada uno.
+
+**Lo que depende de tu convocatoria.** Si pide unidades de trabajo, unidades de programación o situaciones de aprendizaje, cuántas, y si exige una tabla como esta en el documento. Búscalo en la orden de convocatoria y en el currículo que publica el boletín de tu comunidad.
+
+**Lo que te recomiendo yo.** Hacer la matriz aunque nadie la pida. En los artículos citados no aparece como obligación. Si le dices al tribunal que lo es, te pueden preguntar dónde lo pone, y ahí ya vas a remolque.
+
+<Aplico title="Lo que veo al ayudar a compañeros">
+
+He echado una mano a una decena de compañeros con sus defensas y el fallo que más se repite es de lectura de la ley. Arrastran apartados de leyes anteriores o de otra etapa. A uno, de Informática, le hice quitar unas competencias transversales heredadas de ESO y Bachillerato que en FP no existen. Con la matriz delante, lo que no encaja en ninguna fila ni en ninguna columna canta bastante.
+
+</Aplico>
+
+## Cómo vincular RA con unidades de trabajo, paso a paso
+
+Si empiezas por las unidades que ya tienes y les buscas un RA, casi siempre lo encuentras (los RA son amplios y caben muchas cosas). Luego vas a ver con qué lo evalúas y no hay nada. Por eso se empieza por el currículo.
+
+Este diagrama muestra el recorrido completo, desde el currículo hasta la revisión.
+
+<MatrizPasos />
+
+Léelo de arriba abajo. Las dos preguntas en azul son los controles: la primera revisa los RA y la segunda los CE. Si algo falla se ajustan las unidades, porque el currículo no lo puedes tocar.
+
+**1. Copia los RA tal cual.** Con su número y su texto oficial, del currículo que se aplica en tu comunidad. No los resumas: el verbo del RA dice qué tiene que saber hacer el alumnado.
+
+**2. Ordena las UT con un criterio que sepas nombrar.** De lo simple a lo complejo, según el trabajo real de la empresa o por proyecto. En la guía tienes desarrollado [cómo secuenciar las unidades de trabajo](/como-hacer-programacion-didactica-fp/#unidades-de-trabajo-en-fp-secuenciarlas-con-criterio).
+
+**3. Marca los cruces.** Las tres letras de este artículo bastan:
+
+<MarcasTEC />
+
+**4. Añade la formación en empresa si te afecta.** El artículo 107.4 prevé que quien tutoriza en la empresa colabore en la evaluación de los RA que se trabajan de forma conjunta. Una columna «Empresa» deja claro cuáles son. Qué RA van ahí depende del ciclo, de tu comunidad y del centro, así que compruébalo en la normativa de tu comunidad.
+
+<Aplico title="Cómo lo hice yo">
+
+Mi forma de entender la programación didáctica va de la mano de lo que propone [Raül Solbes](https://raulsolbes.com). He leído sus dos libros y la matriz que sigo es la suya. En mi programación la monté en una hoja de cálculo y la llamé «Mapa General». Tenía los RA, las unidades de trabajo, las unidades de programación que las agrupaban y las horas de cada cosa. Los CE los dejé fuera del mapa y los llevé al desarrollo de cada UT.
+
+</Aplico>
+
+## Ejemplo resuelto: el módulo Programación
+
+Va un ejemplo de mi familia, Informática, porque es la que conozco por dentro. En Cocina o en Electricidad cambian los RA y las unidades, y la tabla se lee igual.
+
+El módulo es Programación (código 0485), común a los ciclos de Desarrollo de Aplicaciones Multiplataforma y Desarrollo de Aplicaciones Web. Tiene nueve RA. Estas ocho unidades están pensadas para el artículo, no son las de mi programación. Los RA van resumidos solo para el ejemplo.
+
+<MatrizRA
+	caption="La matriz del módulo Programación (0485)"
+	columns={['UT1', 'UT2', 'UT3', 'UT4', 'UT5', 'UT6', 'UT7', 'UT8']}
+	units={['Variables y operadores', 'Control del flujo', 'Uso de objetos', 'Clases propias', 'Colecciones', 'Ficheros e interfaces gráficas', 'Herencia', 'Bases de datos']}
+	rows={[
+		{ ra: 'RA1', text: 'Estructura de un programa', marks: 'EC......' },
+		{ ra: 'RA2', text: 'Programas sencillos con objetos', marks: 'T.C.....' },
+		{ ra: 'RA3', text: 'Estructuras de control y depuración', marks: '.ETC....' },
+		{ ra: 'RA4', text: 'Programas organizados en clases', marks: '..TE..C.', focus: true },
+		{ ra: 'RA5', text: 'Entrada y salida de información', marks: 'E....C..' },
+		{ ra: 'RA6', text: 'Tipos avanzados de datos', marks: '....EC..' },
+		{ ra: 'RA7', text: 'Características avanzadas de objetos', marks: '......C.' },
+		{ ra: 'RA8', text: 'Bases de datos orientadas a objetos', marks: '.......C' },
+		{ ra: 'RA9', text: 'Información en bases de datos', marks: '.......C' },
+	]}
+	note="T, se trabaja. E, se evalúa. C, se evalúa y se cierra. La línea une la primera marca de cada RA con la última."
+/>
+
+Todas las filas tienen una C y todas las columnas evalúan algo. Está bien montada. Mira el RA4, que se abre en la UT3, se evalúa en la UT4 y no se cierra hasta la UT7, porque la herencia forma parte de ese RA y se da más tarde. Es correcto. También es lo primero que yo preguntaría si estuviera en el tribunal.
+
+En Cocina pasa algo parecido con un RA de higiene alimentaria. Se trabaja en todas las unidades, así que la fila entera estaría marcada. Lo que tienes que decidir es en cuáles se evalúa.
+
+<GuideOptin id="optin-matriz-medio" title="Una decisión de la programación, cada martes">
+
+Si te has parado a mirar cuál de tus RA no tiene cierre, la newsletter va de eso. Cada martes escribo sobre una decisión concreta de la programación o de la defensa, con ejemplos de FP.
+
+</GuideOptin>
+
+## La tabla de relación RA, CE y UT: donde salen los huecos
+
+En la matriz, el RA3 sale cubierto aunque se te haya escapado la mitad de sus criterios. Para verlo hace falta una segunda tabla, una por RA, con sus CE en las filas y solo las unidades que lo evalúan en las columnas.
+
+Este es el RA3 del ejemplo, con las letras del BOE y los CE resumidos:
+
+<CriteriosRA
+	caption="Los CE del RA3 y las unidades que los evalúan"
+	columns={['UT2', 'UT4']}
+	rows={[
+		{ ce: 'a', text: 'Estructuras de selección', in: [0], read: 'Correcto' },
+		{ ce: 'b', text: 'Estructuras de repetición', in: [0], read: 'Correcto' },
+		{ ce: 'c', text: 'Sentencias de salto', in: [0], read: 'Correcto' },
+		{ ce: 'd', text: 'Control de excepciones', in: [1], read: 'Correcto' },
+		{ ce: 'e', text: 'Programas con distintas estructuras', in: [0], read: 'Correcto' },
+		{ ce: 'f', text: 'Prueba y depuración', in: [0, 1], read: 'Repetido, con motivo' },
+		{ ce: 'g', text: 'Comentarios y documentación', in: [1], read: 'Correcto' },
+		{ ce: 'h', text: 'Creación de excepciones', in: [1], read: 'Correcto' },
+		{ ce: 'i', text: 'Uso de aserciones', in: [], read: 'Sin evaluar', gap: true },
+	]}
+/>
+
+El RA3 salía cerrado en la matriz y el criterio i no lo evalúa nadie. Se arregla llevándolo a la UT4, junto a las excepciones, y pidiéndolo en una actividad que ya exista.
+
+<p class="closing">Un hueco en la tabla es una pregunta del tribunal.</p>
+
+El criterio f enseña el caso contrario. Se evalúa dos veces porque depurar un programa de diez líneas y depurar uno con clases exige cosas distintas. Si repites un CE, que sea por algo así de concreto. Cuánto pesa cada vez ya es otra decisión, y la trato en [cómo ponderar RA y CE en FP y justificar cada porcentaje](/como-evaluar-en-fp/#cómo-ponderar-ra-y-ce-y-justificar-cada-porcentaje). En esta matriz no pongo porcentajes. Con las marcas y los pesos en la misma casilla, acabas sin leer bien ninguno de los dos.
+
+## Cómo leer la matriz: secuenciación de los RA de un vistazo
+
+Con la tabla rellena, léela dos veces, una por filas y otra por columnas. En las filas sigues cada RA desde que aparece hasta que se cierra. En las columnas ves si has cargado demasiado una unidad.
+
+El siguiente diagrama ordena las comprobaciones y dice qué hacer con cada aviso.
+
+<MatrizLectura />
+
+Empieza por las filas, que afecta a lo que la norma te pide evaluar. Las columnas tienen que ver con tu diseño. Una UT sin E ni C puede tener sentido, por ejemplo una de repaso, pero entonces tienes que poder decir para qué está.
+
+Mira también dónde caen las C. Si casi todas están en las dos últimas unidades, vas a cerrar medio módulo en las últimas semanas del curso, sin margen para que nadie recupere. Eso se arregla moviendo unidades.
+
+## De la matriz a la respuesta ante el tribunal
+
+Puedes llevar la matriz en el documento, en un anexo o solo en la cabeza, según lo que permita la convocatoria. En los tres casos te deja contestar sin ponerte a buscar.
+
+<Aplico title="Cómo lo hice yo">
+
+En mi defensa de 2025 me preguntaron por qué usaba unidades de programación en lugar de unidades de trabajo. Contesté que me permitían agrupar las UT en torno a los RA, que eso ayudaba al alumnado a entender qué se esperaba que aprendiera y que un RA no tenía por qué cerrarse al acabar una UT, porque podía cerrarse en otro trimestre. Esa respuesta sale de la matriz. Sin haberla hecho, habría dicho que la normativa lo permite, que es verdad y no explica nada.
+
+</Aplico>
+
+El diagrama recoge cómo se encadena una respuesta de este tipo, con el RA4 del ejemplo.
+
+<RespuestaRA4 />
+
+De la tabla sacas dónde se evalúa y dónde se cierra. El motivo lo tienes que traer pensado de casa. Fíjate en que no he citado la norma. Si te piden la referencia, la das después.
+
+## Plantilla y checklist para revisar tu programación
+
+Copia estas dos tablas y añade las filas y columnas que necesites. También las tienes en una hoja de cálculo que avisa de los RA sin cierre y los CE sin evaluar.
+
+<Descargas
+	title="La plantilla, ya montada"
+	files={[
+		{ href: '/descargas/matriz-ra-unidades-de-trabajo-fp.xlsx', label: 'Descargar el Excel', meta: 'XLSX · con avisos' },
+		{ href: '/descargas/matriz-ra-unidades-de-trabajo-fp.pdf', label: 'Descargar el PDF', meta: 'PDF · 4 páginas A4' },
+	]}
+>
+
+El Excel cruza la matriz con los CE y te dice qué falta. El PDF es para imprimir y rellenar a mano. No te pido el correo.
+
+</Descargas>
+
+<MatrizRA
+	blank
+	caption="Tabla 1. La matriz"
+	columns={['UT1', 'UT2', 'UT3', 'UT4', 'UT5', 'UT6', 'Empresa']}
+	rows={[{ ra: 'RA1' }, { ra: 'RA2' }, { ra: 'RA3' }, { ra: 'RA4' }]}
+	note="T, se trabaja. E, se evalúa. C, se evalúa y se cierra. Copia cada RA con su texto oficial."
+/>
+
+<Tabla
+	caption="Tabla 2. Los CE de un RA"
+	compact blank
+	heads={['CE del RA__', 'UT__', 'UT__', 'UT__', 'Lectura']}
+	rows={[
+		['a)', '', '', '', ''],
+		['b)', '', '', '', ''],
+		['c)', '', '', '', ''],
+	]}
+/>
+
+Y esta es la revisión, con la tabla delante:
+
+<Checklist
+	items={[
+		'Están todos los RA del módulo, con su texto oficial.',
+		'Cada RA tiene una C, y solo una.',
+		'Ninguna E aparece después de la C de su fila.',
+		'Cada UT evalúa algún RA o sé explicar por qué no.',
+		'Todos los CE tienen al menos una unidad que los evalúa.',
+		'Sé decir por qué se repite cada CE repetido.',
+		'Las unidades de la matriz se llaman igual en el resto del documento.',
+	]}
+/>
+
+## Errores frecuentes al relacionar RA y unidades de trabajo
+
+<ErrorsTable
+	heads={['Error', 'Consecuencia en la oposición', 'Cómo evitarlo']}
+	rows={[
+		['Asignar un RA a cada unidad por sistema', 'No sabes explicar los RA que necesitan más de una', 'Marcar T, E y C antes de fijar el número de unidades'],
+		['Marcar todo con la misma cruz', 'No distingues trabajar de evaluar cuando te preguntan', 'Usar tres marcas diferentes'],
+		['Quedarse en los RA', 'Un CE sin evaluar pasa desapercibido hasta la defensa', 'Hacer la segunda tabla, la de CE'],
+		['Meter los porcentajes en la matriz', 'La tabla se vuelve ilegible y la conversación se va a los pesos', 'Llevar la ponderación al apartado de evaluación'],
+	]}
+/>
+
+## Preguntas frecuentes
+
+### ¿Es obligatoria la matriz RA–unidades de trabajo?
+
+El Real Decreto 659/2023 exige evaluar los RA según sus CE, pero en los artículos que cito no pide esta tabla. Tu convocatoria o la normativa de tu comunidad sí podrían pedirla, así que compruébalo en el boletín oficial. Yo la haría igualmente, porque te ahorra revisar a mano si te has dejado algún RA por el medio.
+
+### ¿Un RA puede estar en varias unidades de trabajo?
+
+Sí, y es habitual. Un RA amplio necesita más de una unidad, a veces de trimestres distintos. Ten decidido en cuál se cierra, o sea, dónde se evalúa por última vez. Si dos unidades cierran el mismo RA, el tribunal puede preguntarte cuál de las dos vale, y con razón.
+
+### ¿Y una unidad de trabajo puede evaluar varios RA?
+
+También. En el ejemplo, la UT8 cierra dos RA porque comparten contexto: guardar y recuperar datos. Vigila la cantidad. Cuando una sola unidad evalúa cuatro o cinco RA, suele ser un bloque demasiado grande con nombre de unidad. Prueba a dividirla y mira si cada parte se sostiene por separado, con su actividad y su evaluación.
+
+### ¿La matriz va en el documento o en un anexo?
+
+Depende de lo que permita tu convocatoria en extensión, formato y anexos. Yo la incluí en el documento. Si vas justo de páginas, la de RA ocupa poco y resume mucho, mientras que las tablas de CE pueden repartirse en el desarrollo de cada unidad. Aunque no la entregues, llévala preparada para la defensa.
+
+### ¿Qué hago primero, las unidades o la matriz?
+
+A la vez, con los RA delante. Parte de una propuesta de unidades, rellena la matriz y corrígela según los huecos que salgan. Cuenta con darle más de una vuelta. Y hazlo antes de redactar nada, que mover una columna no duele y tirar una unidad ya escrita sí.
+
+## Siguiente paso
+
+Si estás empezando, abre hoy el currículo de tu módulo y copia los RA en la primera columna, con el texto oficial. Solo eso. Las unidades y las marcas pueden esperar a mañana.
+
+Yo no redactaría ningún apartado hasta tener cerrada la relación RA y unidades de trabajo, con una C en cada fila. Si algo falla, prefiero enterarme con la tabla a medias que con cuarenta páginas escritas.
+
+Si vas a construir la programación este curso, [suscríbete a la newsletter](#suscripcion). Cada martes te mando una decisión para trabajarla y cómo la sostendría yo ante el tribunal.
+
+## Sigue preparando
+
+- [La matriz dentro de la programación completa](/como-hacer-programacion-didactica-fp/#la-matriz-raunidades-de-trabajo-el-esqueleto-de-la-programación): la sección de la guía que la conecta con la temporalización y la metodología.
+- [Evaluación por RA y CE en FP](/como-evaluar-en-fp/#ra-y-ce-la-pieza-que-ordena-la-evaluación): qué hacer con cada CE una vez que ya tiene unidad.
+- [Cómo ponderar RA y CE en FP y justificar cada porcentaje](/como-evaluar-en-fp/#cómo-ponderar-ra-y-ce-y-justificar-cada-porcentaje): el paso que viene después de esta tabla, cuando toca decidir cuánto pesa cada cosa.
+- [Índice de una programación didáctica de FP, comentado](/blog/indice-programacion-didactica-fp/): en qué apartado va la matriz y con cuáles tiene que coincidir.

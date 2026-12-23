@@ -1,0 +1,47 @@
+---
+// One mark of the RA–UT matrix: T (outlined grey), E (outlined cobalt), C (solid cobalt).
+// The letter carries the meaning; the colour only makes the closings easy to find.
+interface Props {
+	m: string;
+}
+const { m } = Astro.props;
+const names: Record<string, string> = { T: 'se trabaja', E: 'se evalúa', C: 'se evalúa y se cierra' };
+---
+
+<span class:list={['marca', m.toLowerCase()]}>{m}<span class="sr">, {names[m]}</span></span>
+
+<style>
+	.marca {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		box-sizing: border-box;
+		border: 1px solid var(--brand-line-strong);
+		border-radius: 8px;
+		background: var(--brand-light);
+		color: var(--brand-graphite);
+		font-family: var(--font-mono);
+		font-size: 15px;
+		font-weight: 500;
+		line-height: 1;
+	}
+	.e {
+		border: 2px solid var(--brand-accent);
+		color: var(--brand-accent);
+	}
+	.c {
+		border-color: var(--brand-accent);
+		background: var(--brand-accent);
+		color: var(--brand-light);
+	}
+	.sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+</style>

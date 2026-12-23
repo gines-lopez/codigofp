@@ -1,0 +1,55 @@
+---
+// Checklist the reader can tick on the page. Nothing is stored.
+interface Props {
+	items: string[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="checklist">
+	{
+		items.map((i) => (
+			<li>
+				<label>
+					<input type="checkbox" />
+					<span>{i}</span>
+				</label>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.checklist {
+		margin: 24px 0 32px;
+		padding: 0 !important; /* over .prose > ul */
+		border: 1px solid var(--brand-line-strong);
+		border-radius: 8px;
+		list-style: none;
+	}
+	li {
+		margin: 0 !important;
+	}
+	li + li {
+		border-top: 1px solid var(--brand-line);
+	}
+	label {
+		display: flex;
+		align-items: flex-start;
+		gap: 16px;
+		padding: 12px 16px;
+		cursor: pointer;
+		font-size: 17px;
+		line-height: 1.5;
+	}
+	input {
+		width: 20px;
+		height: 20px;
+		flex: none;
+		margin: 3px 0 0;
+		accent-color: var(--brand-accent);
+	}
+	input:checked + span {
+		color: var(--brand-graphite);
+	}
+</style>

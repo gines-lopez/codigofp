@@ -1,0 +1,111 @@
+---
+// How the matrix is built: steps in a column, two checks (cobalt) and the way back when one fails.
+const steps = [
+	{ text: 'RA del currículo, en filas' },
+	{ text: 'UT ordenadas, en columnas' },
+	{ text: 'Marcar T, E o C en cada cruce' },
+	{ check: '¿Cada RA tiene cierre?', ok: 'Sí', no: 'No' },
+	{ text: 'Repartir los CE entre las unidades' },
+	{ check: '¿Tienen unidad todos los CE?', ok: 'Sí', no: 'No' },
+];
+---
+
+<figure
+	class="pasos"
+	aria-label="Diagrama de flujo que parte de los RA, pasa por las unidades y las marcas, y vuelve atrás si falta un cierre o un CE."
+>
+	<ol>
+		{
+			steps.map((s) =>
+				s.check ? (
+					<li class="check">
+						<p class="box">{s.check}</p>
+						<p class="back">
+							<span class="no">{s.no} →</span> Ajusta las unidades y vuelve a marcar
+						</p>
+						<span class="yes">{s.ok} ↓</span>
+					</li>
+				) : (
+					<li>
+						<p class="box">{s.text}</p>
+						<span class="yes" aria-hidden="true">↓</span>
+					</li>
+				),
+			)
+		}
+	</ol>
+	<p class="box end">Matriz lista para defender</p>
+</figure>
+
+<style>
+	.pasos {
+		margin: 32px 0;
+	}
+	p {
+		margin: 0;
+	}
+	ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: center;
+		column-gap: 16px;
+	}
+	.box {
+		padding: 12px 16px;
+		border: 1px solid var(--brand-line-strong);
+		border-radius: 8px;
+		font-weight: 500;
+		line-height: 1.4;
+		text-align: center;
+	}
+	.check .box {
+		border: 2px solid var(--brand-accent);
+		color: var(--brand-accent);
+		font-weight: 600;
+	}
+	.yes {
+		grid-column: 1;
+		color: var(--brand-graphite);
+		font-family: var(--font-mono);
+		font-size: 14px;
+		line-height: 32px;
+		text-align: center;
+	}
+	.back {
+		color: var(--brand-graphite);
+		font-size: 15px;
+		line-height: 1.45;
+	}
+	.no {
+		margin-right: 4px;
+		color: var(--brand-dark);
+		font-family: var(--font-mono);
+		font-size: 14px;
+		font-weight: 500;
+	}
+	.end {
+		width: calc(50% - 8px);
+		box-sizing: border-box;
+		border-color: var(--brand-dark);
+		background: var(--brand-dark);
+		color: var(--brand-light);
+		font-weight: 600;
+	}
+	@media (max-width: 600px) {
+		li {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.back {
+			margin-top: 8px;
+			text-align: center;
+		}
+		.end {
+			width: 100%;
+		}
+	}
+</style>
