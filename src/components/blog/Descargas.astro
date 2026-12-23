@@ -1,0 +1,81 @@
+---
+// Free downloads inside a post, served from public/descargas/. The first one is the main button.
+interface Props {
+	title: string;
+	files: { href: string; label: string; meta: string }[];
+}
+const { title, files } = Astro.props;
+---
+
+<div class="descargas">
+	<p class="title">{title}</p>
+	<div class="text"><slot /></div>
+	<ul>
+		{
+			files.map((f, i) => (
+				<li>
+					<a class:list={['brand-button', { 'brand-button--secondary': i > 0 }]} href={f.href} download>
+						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+							<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+						{f.label}
+					</a>
+					<span class="meta">{f.meta}</span>
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<style>
+	.descargas {
+		margin: 32px 0;
+		padding: 24px;
+		border-radius: 8px;
+		background: var(--brand-line);
+	}
+	.title {
+		margin: 0 0 8px;
+		font-size: 20px;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.35;
+	}
+	.text :global(p) {
+		margin: 0 0 16px;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+	li .brand-button {
+		justify-content: center;
+	}
+	/* Its 1px border counts: same height as the main button. */
+	li .brand-button--secondary {
+		padding-top: 11px;
+		padding-bottom: 11px;
+	}
+	.meta {
+		color: var(--brand-graphite);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	@media (max-width: 600px) {
+		.descargas {
+			padding: 16px;
+		}
+		li {
+			width: 100%;
+		}
+	}
+</style>

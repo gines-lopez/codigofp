@@ -1,10 +1,15 @@
 ---
 // «Cómo lo aplico yo»: Ginés in first person, the part of the guide nobody else can write.
-// Only real experience goes here; a section without it simply has no box.
+// Only real experience goes here; a section without it simply has no box. `title` changes the heading
+// when the box tells something else (what he did once, what he has seen in others).
+interface Props {
+	title?: string;
+}
+const { title = 'Cómo lo aplico yo' } = Astro.props;
 ---
 
 <aside class="aplico">
-	<p class="aplico-title">Cómo lo aplico yo</p>
+	<p class="aplico-title">{title}</p>
 	<div class="aplico-body"><slot /></div>
 	<p class="aplico-sign">Ginés</p>
 </aside>

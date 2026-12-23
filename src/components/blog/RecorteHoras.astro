@@ -1,0 +1,104 @@
+---
+// How much to cut according to the weekly hours: three branches that all end in the timed mocks.
+const branches = [
+	{ hours: 'Menos de 8', cut: 'Recorte fuerte', what: ['Menos temas, bien ensayados', 'Programación sin adornos'] },
+	{ hours: 'Entre 8 y 15', cut: 'Recorte medio', what: ['Temario parcial', 'Actividades con detalle justo'] },
+	{ hours: 'Más de 15', cut: 'Recorte ligero', what: ['Limita la maquetación'] },
+];
+---
+
+<figure
+	class="recorte"
+	aria-label="Diagrama de decisión que asigna un recorte fuerte, medio o ligero según las horas semanales y mantiene los simulacros en todos los casos."
+>
+	<p class="question">¿Cuántas horas útiles te salen por semana?</p>
+	<div class="branches">
+		{
+			branches.map((b) => (
+				<div class="branch">
+					<p class="hours">{b.hours}</p>
+					<span class="arrow" aria-hidden="true">↓</span>
+					<div class="card">
+						<p class="cut">{b.cut}</p>
+						<ul>
+							{b.what.map((w) => (
+								<li>{w}</li>
+							))}
+						</ul>
+					</div>
+					<span class="arrow last" aria-hidden="true">↓</span>
+				</div>
+			))
+		}
+	</div>
+	<p class="end">Simulacros intocables</p>
+</figure>
+
+<style>
+	.recorte {
+		margin: 32px 0;
+	}
+	p {
+		margin: 0;
+	}
+	.question {
+		margin-bottom: 16px;
+		font-weight: 600;
+		text-align: center;
+	}
+	.branches {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0 16px;
+	}
+	.branch {
+		display: flex;
+		flex-direction: column;
+	}
+	.hours {
+		padding: 8px;
+		border-radius: 8px;
+		background: var(--brand-line);
+		font-family: var(--font-mono);
+		font-size: 14px;
+		text-align: center;
+	}
+	.arrow {
+		color: var(--brand-graphite);
+		line-height: 32px;
+		text-align: center;
+	}
+	.card {
+		flex: 1;
+		padding: 16px;
+		border: 1px solid var(--brand-line-strong);
+		border-radius: 8px;
+	}
+	.cut {
+		margin-bottom: 8px;
+		font-weight: 600;
+	}
+	ul {
+		margin: 0;
+		padding-left: 20px;
+		font-size: 15px;
+		line-height: 1.5;
+	}
+	.end {
+		padding: 16px;
+		border: 2px solid var(--brand-accent);
+		border-radius: 8px;
+		color: var(--brand-accent);
+		font-weight: 600;
+		text-align: center;
+	}
+	@media (max-width: 600px) {
+		.branches {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 16px;
+		}
+		.branch:not(:last-child) .last {
+			display: none;
+		}
+	}
+</style>

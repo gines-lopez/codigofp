@@ -10,6 +10,8 @@ interface Quad {
 interface Props {
 	quads?: Quad[];
 	caption?: string;
+	// Keep the 2×2 on phones too, when the text around it refers to positions («arriba a la izquierda»).
+	fixed?: boolean;
 }
 const defaultQuads: Quad[] = [
 	{ title: 'Primero', axis: 'Poco esfuerzo · mucho impacto', items: ['Secuencia de unidades', 'Contextualización útil', 'Fundamentación', 'Medidas de inclusión'], key: true },
@@ -20,10 +22,11 @@ const defaultQuads: Quad[] = [
 const {
 	quads = defaultQuads,
 	caption = 'Dónde poner el tiempo según lo que pide cada apartado y lo que aporta a la defensa. Es mi criterio, no una medición.',
+	fixed,
 } = Astro.props;
 ---
 
-<figure class="prio">
+<figure class:list={['prio', { fixed }]}>
 	<div class="grid">
 		{
 			quads.map((q) => (
@@ -93,8 +96,14 @@ const {
 		line-height: 1.5;
 	}
 	@media (max-width: 600px) {
-		.grid {
+		.prio:not(.fixed) .grid {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.fixed .quad {
+			padding: 12px;
+		}
+		.fixed ul {
+			padding-left: 16px;
 		}
 	}
 </style>

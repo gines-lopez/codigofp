@@ -1,0 +1,134 @@
+---
+// The 26-week plan: a strip with one cell per week (margin weeks in cobalt) over the five phases.
+const MARGIN = [10, 18, 23];
+const phases = [
+	{ weeks: [1, 2], items: ['Convocatoria y horas', 'Inventario y calendario'] },
+	{ weeks: [3, 10], items: ['Temario y práctico en marcha', 'Base de la programación'] },
+	{ weeks: [11, 18], items: ['Núcleo de la programación', 'Primeros simulacros con reloj'] },
+	{ weeks: [19, 23], items: ['Cierre y ensayo de preguntas', 'Simulacros regulares'] },
+	{ weeks: [24, 26], items: ['Repaso y ajustes', 'Nada nuevo'] },
+];
+const range = ([a, b]: number[]) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+---
+
+<figure
+	class="plan"
+	aria-label="Línea temporal de 26 semanas en cinco fases, desde leer la convocatoria hasta el repaso final sin contenido nuevo."
+>
+	<div class="strip" aria-hidden="true">
+		{
+			phases.map((p) => (
+				<div class="group" style={`flex-grow:${p.weeks[1] - p.weeks[0] + 1}`}>
+					{range(p.weeks).map((n) => (
+						<span class:list={{ margin: MARGIN.includes(n) }}>{n}</span>
+					))}
+				</div>
+			))
+		}
+	</div>
+	<ol>
+		{
+			phases.map((p) => (
+				<li>
+					<p class="weeks">Semanas {p.weeks.join('-')}</p>
+					{p.items.map((i, k) => (
+						<p class:list={{ first: k === 0 }}>{i}</p>
+					))}
+				</li>
+			))
+		}
+	</ol>
+	<figcaption><span class="key" aria-hidden="true"></span>Semanas de margen, sin tarea: 10, 18 y 23.</figcaption>
+</figure>
+
+<style>
+	.plan {
+		margin: 32px 0;
+	}
+	.strip {
+		display: flex;
+		gap: 8px;
+		margin-bottom: 16px;
+	}
+	.group {
+		display: flex;
+		flex-basis: 0;
+		min-width: 0;
+		border: 1px solid var(--brand-line-strong);
+		border-radius: 4px;
+		overflow: hidden;
+	}
+	.group span {
+		flex: 1 1 0;
+		min-width: 0;
+		padding: 8px 0;
+		color: var(--brand-graphite);
+		font-family: var(--font-mono);
+		font-size: 13px;
+		line-height: 1;
+		text-align: center;
+	}
+	.group .margin,
+	.key {
+		background: var(--brand-accent);
+		color: var(--brand-light);
+	}
+	ol {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		padding: 12px;
+		border: 1px solid var(--brand-line-strong);
+		border-radius: 8px;
+	}
+	li p {
+		margin: 0;
+		color: var(--brand-graphite);
+		font-size: 14px;
+		line-height: 1.4;
+	}
+	li .weeks {
+		margin-bottom: 8px;
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	li .first {
+		margin-bottom: 8px;
+		color: var(--brand-dark);
+		font-size: 15px;
+		font-weight: 600;
+	}
+	figcaption {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 16px;
+		color: var(--brand-graphite);
+		font-size: 15px;
+		line-height: 1.5;
+	}
+	.key {
+		width: 12px;
+		height: 12px;
+		flex: none;
+		border-radius: 2px;
+	}
+	@media (max-width: 600px) {
+		.strip {
+			gap: 4px;
+		}
+		.group span {
+			height: 24px;
+			padding: 0;
+			font-size: 0;
+		}
+		ol {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
