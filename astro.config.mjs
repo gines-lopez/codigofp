@@ -6,7 +6,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import links from './integrations/links.mjs';
 
 // Pages kept out of the sitemap (they also set noindex via BaseHead).
-const SITEMAP_EXCLUDE = ['/landing/', '/landing-meta/', '/landing-meta-libreta/', '/aviso-legal/', '/politica-privacidad/', '/gracias/', '/confirmacion-suscripcion/', '/dentro-claustro/'];
+const SITEMAP_EXCLUDE = ['/landing/', '/landing-meta/', '/landing-meta-libreta/', '/aviso-legal/', '/politica-privacidad/', '/gracias/', '/gracias-bolas/', '/confirmacion-suscripcion/', '/dentro-claustro/'];
 
 // https://astro.build/config
 export default defineConfig({

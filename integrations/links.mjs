@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const GROUPS = [
 	['Captación (anuncios)', (p) => p.startsWith('/landing')],
-	['Suscripción', (p) => ['/gracias/', '/confirmacion-suscripcion/', '/dentro-claustro/'].includes(p)],
+	['Suscripción', (p) => ['/gracias/', '/gracias-bolas/', '/confirmacion-suscripcion/', '/dentro-claustro/'].includes(p)],
 	['Sitio', (p) => ['/', '/sobre-mi/', '/404.html'].includes(p)],
 	['Guías (pilares)', (p, html) => html.includes('"@type":"Article"')],
 	['Blog: listados', (p) => p === '/blog/' || p.startsWith('/blog/tema/') || p.startsWith('/blog/pagina/')],

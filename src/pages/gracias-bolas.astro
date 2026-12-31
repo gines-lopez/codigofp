@@ -1,0 +1,114 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { NEWSLETTER_EXCLUSION, NEWSLETTER_SCOPE } from '../consts';
+import '../styles/gracias.css';
+
+// Thank-you page of the simulator (https://herramientas.codigofp.com/bolas/): MailerLite's post-confirmation
+// redirect for its form, so the email is ALREADY confirmed here (unlike /gracias).
+// Flow: simulator form → confirmation email → this page → «Tus bolas» email (at once, only if they drew
+// balls) → welcome email with the video (1 hour later, only if they weren't in the newsletter yet).
+// Reached only through MailerLite's redirect: never link to it.
+const title = 'Email confirmado · Simulador de bolas · CódigoFP';
+const description = 'Email confirmado. Tus bolas y el vídeo de CódigoFP te llegan al correo.';
+const SIMULATOR_URL = 'https://herramientas.codigofp.com/bolas/';
+
+const steps = [
+	{
+		title: 'Ahora, tus bolas.',
+		text: 'Si las sacaste antes de dejar tu email, te llega un correo con los temas que te tocaron. Elige uno y escribe el esquema en cinco minutos, sin mirar nada.',
+	},
+	{
+		title: 'En una hora, el vídeo.',
+		text: 'Si es tu primera vez en CódigoFP, recibes «El orden, parte por parte»: seis minutos sobre cómo construyo una programación didáctica. Ese correo termina con una pregunta. Contéstala: leo todas las respuestas yo.',
+	},
+	{
+		title: 'El día que elegiste, el simulacro.',
+		text: 'Si pediste un recordatorio, ese día te llega el enlace para empezar.',
+	},
+];
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={title} description={description} noindex />
+	</head>
+	<body>
+		<Header />
+		<main class="gracias">
+			<section class="intro">
+				<p class="brand-label">simulador de bolas</p>
+				<h1>Confirmado. Lo siguiente te llega al correo</h1>
+				<p class="brand-lead">
+					Gracias por confirmar tu email. No tienes que hacer nada más para recibir los correos.
+				</p>
+				<p class="sender">Busca un correo de <strong>Ginés de CódigoFP</strong>.</p>
+				<div class="mail-buttons">
+					<a
+						class="brand-button"
+						href="https://mail.google.com"
+						target="_blank"
+						rel="noopener">Abrir Gmail<span class="sr-only"> (se abre en otra pestaña)</span></a
+					>
+					<a
+						class="brand-button brand-button--secondary"
+						href="https://outlook.live.com/mail/"
+						target="_blank"
+						rel="noopener">Abrir Outlook / Hotmail<span class="sr-only"> (se abre en otra pestaña)</span></a
+					>
+				</div>
+			</section>
+
+			<section class="block">
+				<h2>Qué te va a llegar</h2>
+				<ol class="steps">
+					{
+						steps.map((step, i) => (
+							<li>
+								<span class="step-number">{String(i + 1).padStart(2, '0')}</span>
+								<p>
+									<strong>{step.title}</strong> {step.text}
+								</p>
+							</li>
+						))
+					}
+				</ol>
+			</section>
+
+			<section class="block">
+				<h2>Tu plan de estudio está en el simulador</h2>
+				<p>
+					<a href={SIMULATOR_URL}>Vuelve al simulador</a> para ver tu plan completo. Ábrelo en el mismo
+					dispositivo y navegador donde marcaste tus temas, porque se guardan ahí.
+				</p>
+			</section>
+
+			<section class="block">
+				<h2>Si no ves los correos</h2>
+				<p>
+					Mira en spam y, si usas Gmail, en la pestaña Promociones. Si están ahí, muévelos a
+					Principal: así no se te pasa el correo del martes.
+				</p>
+				<p>
+					Si usas Hotmail u Outlook, mira en Correo no deseado y márcalos como «No es correo no
+					deseado».
+				</p>
+				<p>
+					Si siguen sin aparecer, escríbeme a <a href="mailto:hola@codigofp.com">hola@codigofp.com</a>.
+				</p>
+			</section>
+
+			<section class="personal">
+				<h2>Lo que llega después</h2>
+				<p>{NEWSLETTER_SCOPE} {NEWSLETTER_EXCLUSION}</p>
+				<p class="signature">
+					<strong>Ginés</strong><br />
+					CódigoFP — Una programación didáctica que entiendes tú primero.
+				</p>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

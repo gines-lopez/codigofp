@@ -16,7 +16,7 @@ Su tarea es conseguir una programación que pueda defender ante el tribunal, y q
 
 CódigoFP enseña a construir y defender la Programación Didáctica de FP. Hoy el producto es una newsletter gratuita que sale cada martes y alterna cuatro pilares (ver «Alcance temático»). Para captar suscriptores hay un lead magnet que se envía al confirmar el email: un vídeo de 6 minutos, un autodiagnóstico de 20 minutos y un mapa del orden de decisiones en una página para imprimir.
 
-Las landings de pre-lanzamiento (`/landing`, `/landing-meta`, `/landing-meta-libreta`) y la home captan suscriptores. `/gracias` gestiona la confirmación del email.
+Las landings de pre-lanzamiento (`/landing`, `/landing-meta`, `/landing-meta-libreta`) y la home captan suscriptores. `/gracias` gestiona la confirmación del email. `/gracias-bolas` es la página que ve quien confirma su email desde el simulador de bolas (herramientas.codigofp.com/bolas/).
 
 Hay éxito cuando un opositor se suscribe, confirma el email y llega a defender su programación con respuestas propias, no con artículos de la normativa.
 
