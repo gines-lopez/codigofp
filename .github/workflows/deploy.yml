@@ -3,6 +3,10 @@ name: Compilar y publicar
 on:
   push:
     branches: [main]
+  # El año del footer se fija al compilar: recompila cada 1 de enero (hora UTC).
+  schedule:
+    - cron: '10 0 1 1 *'
+  workflow_dispatch:
 
 permissions:
   contents: write
